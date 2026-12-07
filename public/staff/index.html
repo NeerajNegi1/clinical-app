@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reception Desk</title>
+<link rel="stylesheet" href="/staff/staff.css">
+</head>
+<body>
+<div id="login" hidden>
+  <form id="lf" class="login">
+    <h1>CarePoint · Staff</h1>
+    <label for="u">Username</label><input id="u" autocomplete="username" value="reception">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" value="clinic123">
+    <p class="err" id="le"></p>
+    <button class="primary">Sign in</button>
+    <p class="muted">Demo: <code>reception</code> (receptionist) or <code>dr.sharma</code> (doctor), password <code>clinic123</code></p>
+  </form>
+</div>
+<div id="desk" hidden>
+  <header class="bar">
+    <div><b id="cname"></b> <span class="muted" id="role"></span></div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <input type="date" id="day" aria-label="Day">
+      <button id="next" aria-label="Next day">›</button>
+      <button id="today">Today</button>
+    </div>
+    <div class="ctl"><span id="live" class="live off">● offline</span><span id="stats" class="muted"></span><button id="out">Sign out</button></div>
+  </header>
+  <div id="cols" class="cols"></div>
+</div>
+<dialog id="dlg"><form id="bf" method="dialog">
+  <h2 id="bt">Book</h2>
+  <label for="bn">Patient name</label><input id="bn" required minlength="2">
+  <label for="bp">Mobile</label><input id="bp" required inputmode="numeric" placeholder="10-digit mobile">
+  <label for="br">Reason (staff only — never sent to patient)</label><input id="br" maxlength="200">
+  <label for="bs">Source</label><select id="bs"><option value="phone">Phone call</option><option value="walkin">Walk-in</option></select>
+  <p class="err" id="be"></p>
+  <div class="row"><button value="cancel" formnovalidate>Close</button><button class="primary" id="bgo" value="ok">Book & send link</button></div>
+</form></dialog>
+<div id="toast" class="toast" hidden></div>
+<script src="/staff/staff.js" defer></script>
+</body>
+</html>

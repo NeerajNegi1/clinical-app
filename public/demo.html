@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slot Race Demo</title>
+<link rel="stylesheet" href="/app.css">
+<style>pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.85rem;overflow:auto}.pass{color:var(--accent);font-weight:700;font-size:1.4rem}.fail{color:var(--danger);font-weight:700;font-size:1.4rem}</style>
+</head>
+<body>
+<header class="top"><b>CarePoint</b><span class="muted">Load demonstration</span></header>
+<main>
+  <h2>200 people, one freed slot</h2>
+  <p class="muted">The server books a slot, cancels it (freeing it), then fires N real, simultaneous HTTP requests at <code>POST /api/book</code> from N different verified patients. The database is then checked directly.</p>
+  <label for="n">Concurrent attempts</label><input id="n" type="number" value="200" min="2" max="500">
+  <label for="cap">Slot capacity</label><select id="cap" style="font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="1">1 — normal (exactly one winner)</option><option value="2">2 — doctor chose to overbook by 1</option><option value="3">3 — doctor chose to overbook by 2</option></select>
+  <button class="btn" id="go">Run the race</button>
+  <div id="out"></div>
+  <p class="muted"><a href="/">Patient booking</a> · <a href="/staff">Reception screen</a></p>
+</main>
+<script>
+document.getElementById('go').onclick = function () {
+  var b = this, out = document.getElementById('out'); b.disabled = true; out.innerHTML = '<p class="muted">Running…</p>';
+  fetch('/api/demo/race', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: Number(document.getElementById('n').value), capacity: Number(document.getElementById('cap').value) }) })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) throw new Error(j.message || j.error);
+      out.innerHTML = '<p class="' + (j.pass ? 'pass">✓ PASS' : 'fail">✗ FAIL') + '</p><p><b>' + j.winners + '</b> of ' + j.attempts + ' got the slot · ' + (j.status_counts['409'] || 0) + ' were told “just taken” · finished in ' + j.wall_ms + ' ms</p>' +
+        '<p class="muted">DB after: booked=' + j.db_after.booked + ', capacity=' + j.db_after.capacity + ', live appointments=' + j.db_after.live_appointments + '</p><pre>' + JSON.stringify(j, null, 2) + '</pre>';
+    }).catch(function (e) { out.innerHTML = '<p class="err">' + e.message + '</p>'; }).finally(function () { b.disabled = false; });
+};
+</script>
+</body>
+</html>

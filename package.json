@@ -1,0 +1,23 @@
+{
+  "name": "clinic-app",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js 25",
+    "race": "node scripts/race.js",
+    "peak": "node scripts/peak.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Clinic appointments: no-login patient links, live reception screen, race-safe booking",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

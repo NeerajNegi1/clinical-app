@@ -1,0 +1,16 @@
+# Local full stack: docker compose up --build, then: docker compose exec app node scripts/seed.js
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: clinic_app, POSTGRES_USER: clinic, POSTGRES_PASSWORD: clinic }
+    ports: ["5432:5432"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "clinic"], interval: 2s, retries: 20 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://clinic:clinic@db:5432/clinic_app
+      APP_SECRET: change-me-in-prod
+      PUBLIC_URL: http://localhost:3000
+      DEMO_MODE: "true"
+    ports: ["3000:3000"]
